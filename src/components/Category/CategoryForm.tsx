@@ -9,11 +9,12 @@ import { getFieldError } from "../../utils/auth";
 import { formatWord } from "../../utils/format";
 import { typeOptions } from "../../constants/category";
 import type { TCategoryForm } from "../../types/category";
-import type { TErrors } from "../../types/ui";
+import type { TErrors, TOption } from "../../types/ui";
 import Input from "../ui/Input";
 import Button from "../ui/Button";
 import Dropdown from "../ui/Dropdown";
 import ErrorMessage from "../ui/ErrorMessage";
+// import Checkbox from "../ui/Checkbox";
 import "../../styles/expense/expense-form.scss";
 
 const CategoryForm = ({ data, action, closeModalFn }: TCategoryForm) => {
@@ -21,24 +22,35 @@ const CategoryForm = ({ data, action, closeModalFn }: TCategoryForm) => {
 
   const [errors, setErrors] = useState<TErrors[]>([]);
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedType, setSelectedType] = useState<number | undefined>(
+    data?.type,
+  );
 
   const nameError = getFieldError("name", errors);
   const typeError = getFieldError("type", errors);
+  const budgetAmountError = getFieldError("budgetAmount", errors);
 
   const isUpdate = action === "update";
+
   const title = `${formatWord(action)} Category`;
+
   const description = isUpdate
     ? "Update the category details below."
     : "Enter the category details below.";
+
   const submitLabel = isUpdate ? "Update Category" : "Add Category";
 
   const submitCategory = async (formData: FormData) => {
     setErrors([]);
     setErrorMessage("");
 
+    const type = isUpdate ? (data?.type ?? 0) : Number(formData.get("type"));
+
     const payload = {
       Name: formData.get("name") as string,
-      Type: formData.get("type"),
+      Type: type,
+      BudgetAmount:
+        type === 0 ? Number(formData.get("budgetAmount")) : undefined,
     };
 
     const validation = addUpdateCategorySchema.safeParse(payload);
@@ -66,11 +78,11 @@ const CategoryForm = ({ data, action, closeModalFn }: TCategoryForm) => {
     mutationFn: submitCategory,
 
     onSuccess: async () => {
-      queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: ["categories"],
       });
 
-      queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: ["category"],
       });
 
@@ -82,6 +94,7 @@ const CategoryForm = ({ data, action, closeModalFn }: TCategoryForm) => {
 
       closeModalFn();
     },
+
     onError: (error) => {
       if (axios.isAxiosError(error)) {
         if (error.response?.data.errors) {
@@ -110,9 +123,21 @@ const CategoryForm = ({ data, action, closeModalFn }: TCategoryForm) => {
         name="name"
         placeholder="Enter category name"
         defaultValue={data?.name}
-        errorMessage={nameError && nameError.messages[0]}
+        errorMessage={nameError?.messages[0]}
       />
       {!isUpdate && (
+        <Dropdown
+          name="type"
+          label="Type"
+          options={typeOptions}
+          onChangeFn={(option: TOption | null) =>
+            setSelectedType(Number(option?.value))
+          }
+          errorMessage={typeError?.messages[0]}
+        />
+      )}
+
+      {/* {!isUpdate && (
         <Dropdown
           name="type"
           label="Type"
@@ -126,6 +151,16 @@ const CategoryForm = ({ data, action, closeModalFn }: TCategoryForm) => {
               : undefined
           }
           errorMessage={typeError && typeError.messages[0]}
+        />
+      )} */}
+      {selectedType === 0 && (
+        <Input
+          type="number"
+          label="Budget Amount"
+          name="budgetAmount"
+          placeholder="Enter budget amount"
+          defaultValue={data?.budgetAmount?.toString()}
+          errorMessage={budgetAmountError?.messages[0]}
         />
       )}
       <Button

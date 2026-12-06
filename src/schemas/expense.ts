@@ -16,4 +16,5 @@ export const addUpdateExpenseSchema = z.object({
       error: "Category is required",
     })
     .positive("Category is required"),
+  IsRecurring: z.boolean().optional(),
 });

@@ -16,6 +16,7 @@ export type TIncomeDetails = {
   categoryName?: string;
   amount?: number;
   description?: string;
+  isRecurring?: boolean;
 };
 
 export type TIncomeForm = {

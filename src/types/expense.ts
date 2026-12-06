@@ -16,6 +16,7 @@ export type TExpenseDetails = {
   categoryName?: string;
   amount?: number;
   description?: string;
+  isRecurring?: boolean;
 };
 
 export type TExpenseForm = {

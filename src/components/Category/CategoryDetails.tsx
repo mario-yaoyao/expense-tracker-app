@@ -85,6 +85,25 @@ const CategoryDetails = ({ categoryId }: TCategoryDetails) => {
       value: getTypeBadge(data?.type) || "—",
       isBadge: true,
     },
+    ...(data?.type !== 1
+      ? [
+          {
+            label: "Budget Amount",
+            value: `₱${data?.budgetAmount?.toLocaleString()}`,
+            className: "amount",
+          },
+          {
+            label: "Spent",
+            value: `₱${(data?.totalSpent ?? 0).toLocaleString()}`,
+            className: "amount",
+          },
+          {
+            label: "Remaining",
+            value: `₱${data?.remaining?.toLocaleString()}`,
+            className: "amount",
+          },
+        ]
+      : []),
     {
       label: "Created At",
       value: formatDate(data?.createdAt),

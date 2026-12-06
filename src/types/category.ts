@@ -4,6 +4,8 @@ export type TCategoryDetails = {
   userId?: number;
   name?: string;
   type?: number;
+  budgetAmount?: Int16Array;
+  isRecurring?: boolean;
   isDeleted?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
@@ -18,6 +20,8 @@ export type TCategoryForm = {
 export type TCategoryFormSchema = {
   Name: string;
   Type: number;
+  BudgetAmount?: number;
+  IsRecurring?: boolean;
 };
 
 export type TCategories = {

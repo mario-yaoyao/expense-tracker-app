@@ -16,6 +16,7 @@ import TextArea from "../ui/TextArea";
 import Button from "../ui/Button";
 import Dropdown from "../ui/Dropdown";
 import ErrorMessage from "../ui/ErrorMessage";
+import Checkbox from "../ui/Checkbox";
 import "../../styles/expense/expense-form.scss";
 
 const ExpenseForm = ({ data, action, closeModalFn }: TExpenseForm) => {
@@ -56,6 +57,7 @@ const ExpenseForm = ({ data, action, closeModalFn }: TExpenseForm) => {
       Description: formData.get("description") as string,
       Amount: Number(formData.get("amount")),
       CategoryId: Number(formData.get("categoryId")),
+      IsRecurring: formData.get("isRecurring") === "on",
     };
 
     const validation = addUpdateExpenseSchema.safeParse(payload);
@@ -154,6 +156,12 @@ const ExpenseForm = ({ data, action, closeModalFn }: TExpenseForm) => {
         placeholder="Enter description"
         defaultValue={data?.description}
         errorMessage={descriptionError?.messages[0]}
+      />
+      <Checkbox
+        id="isRecurring"
+        name="isRecurring"
+        label="Recurring Transaction"
+        defaultChecked={data?.isRecurring}
       />
       <Button
         type="submit"

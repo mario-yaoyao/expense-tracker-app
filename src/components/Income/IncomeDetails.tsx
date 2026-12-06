@@ -87,10 +87,19 @@ const IncomeDetails = ({ incomeId }: TIncomeDetails) => {
       value: `₱${data?.amount.toLocaleString()}`,
       className: "amount",
     },
-
     {
       label: "Description",
       value: data?.description?.trim() || "—",
+      className: "description",
+    },
+    {
+      label: "Recurring Transaction",
+      value:
+        data?.isRecurring === true
+          ? "Yes"
+          : data?.isRecurring === false
+            ? "No"
+            : "—",
       className: "description",
     },
     {

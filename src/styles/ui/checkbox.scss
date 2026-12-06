@@ -1,0 +1,14 @@
+@use "../colors" as *;
+
+.checkbox {
+  display: flex;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $text;
+  cursor: pointer;
+
+  input {
+    cursor: pointer;
+  }
+}

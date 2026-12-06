@@ -79,7 +79,8 @@ const Table = ({
                           .filter(Boolean)
                           .join(" ")}
                       >
-                        {column.cell ? column.cell(value) : value}
+                        {/* {column.cell ? column.cell(value) : value} */}
+                        {column.cell ? column.cell(value, row) : value}
                       </td>
                     );
                   })}

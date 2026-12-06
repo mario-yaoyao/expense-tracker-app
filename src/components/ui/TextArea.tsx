@@ -25,8 +25,8 @@ const TextArea = ({
           className={hasError ? "error" : ""}
           defaultValue={defaultValue}
         />
-        {hasError && <ErrorMessage errorMessage={errorMessage} />}
       </div>
+      {hasError && <ErrorMessage errorMessage={errorMessage} />}
     </div>
   );
 };

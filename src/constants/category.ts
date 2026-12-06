@@ -1,4 +1,4 @@
-import type { TAction } from "../types/ui";
+import type { TAction, TRow } from "../types/ui";
 import { formatDate } from "../utils/format";
 import { getTypeBadge } from "../utils/helper";
 
@@ -37,6 +37,17 @@ export const getCategoryColumns = (isSuperAdmin: boolean) => [
     isBadge: true,
   },
   {
+    accessorKey: "budgetAmount",
+    header: "Budget Amount",
+    cell: (value: unknown, row?: TRow) => {
+      if (row?.type === 1) {
+        return "N/A";
+      }
+
+      return value != null ? `₱${Number(value).toLocaleString()}` : "—";
+    },
+  },
+  {
     accessorKey: "createdAt",
     header: "Date Created",
     cell: (value: unknown) => formatDate(value as string | null),
@@ -47,7 +58,6 @@ export const getCategoryColumns = (isSuperAdmin: boolean) => [
     cell: (value: unknown) => formatDate(value as string | null),
   },
 ];
-
 
 export const getCategoryBtnActions = (isUser: boolean): TAction[] => [
   ...(isUser

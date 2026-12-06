@@ -8,7 +8,7 @@ export type TErrors = {
   messages: string[];
 };
 
-type TRow = {
+export type TRow = {
   id: number | string;
   [key: string]: unknown;
 };
@@ -17,7 +17,7 @@ export type TTable = {
   columns: {
     accessorKey: string;
     header: string;
-    cell?: (value: unknown) => ReactNode;
+    cell?: (value: unknown, row?: TRow) => ReactNode;
     isBadge?: boolean;
   }[];
   rows: TExpense[];
@@ -116,8 +116,8 @@ type TDropdownOptions = {
 };
 
 type TDropdownVariant = "default" | "filter";
-type TOption = {
-  id: number;
+export type TOption = {
+  id?: number;
   label: string;
   value: number;
 };
@@ -208,3 +208,4 @@ export type TErrorState = {
   singleLiner?: boolean;
   message?: string;
 };
+
